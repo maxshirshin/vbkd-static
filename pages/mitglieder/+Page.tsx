@@ -13,7 +13,7 @@ function Page() {
           Galerie
         </Heading>
         <p className="text-center mb-12 max-w-2xl mx-auto text-text-muted">
-          Unsere Mitglieder und ihre Kunstwerke.
+          Unsere Gründungs- und Premiummitglieder und ihre Kunstwerke.
         </p>
 
         <Grid contained={false}>
