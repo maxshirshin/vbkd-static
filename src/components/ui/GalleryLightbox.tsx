@@ -8,6 +8,8 @@ export function GalleryLightboxItem({
   localFull,
   alt,
   title,
+  width,
+  height,
 }: {
   localPreview: string
   localFull?: string
@@ -40,6 +42,8 @@ export function GalleryLightboxItem({
           <CDNImage
             srcPath={localPreview}
             alt={alt}
+            width={width}
+            height={height}
             className="w-full h-auto object-contain transition-shadow group-hover:shadow-lg mb-4"
           />
         </a>

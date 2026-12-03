@@ -45,11 +45,14 @@ those belonged to an earlier, unrelated template and do not apply here.
 │   └── gallery/                ← One .tsx component per member gallery (hand-authored/generated)
 ├── pages/                      ← Vike file-system routing (URLs mirror the old verein-botanischekunst.de site)
 │   ├── +config.ts              ← Global Vike config (prerender, title, description, lang: 'de')
-│   ├── +Head.tsx                ← Default <head> meta tags
+│   ├── +Head.tsx                ← Default <head> meta tags (OpenGraph / Twitter)
 │   ├── +Layout.tsx              ← Root layout (imports RootLayout)
 │   ├── _error/+Page.tsx         ← 404 / error page
-│   ├── index/+Page.tsx           ← Home page (/)
+│   ├── index/
+│   │   ├── +Page.tsx            ← Home page (/) — renders HomePage
+│   │   └── +config.ts           ← Home page title & description
 │   ├── uber-uns/+Page.tsx        ← Über uns (/uber-uns)
+│   ├── was-ist-botanische-kunst/+Page.tsx ← About botanical art (/was-ist-botanische-kunst)
 │   ├── mitglieder/+Page.tsx      ← Gallery index (/mitglieder) — lists all members as GalleryCards
 │   ├── @slug/                    ← Individual member gallery pages at root (e.g. /maxim-shirshin)
 │   │   ├── +route.ts              ← Route string: /@slug (lowest precedence — literal pages always win)
@@ -57,7 +60,7 @@ those belonged to an earlier, unrelated template and do not apply here.
 │   │   └── +onBeforePrerenderStart.ts ← Provides slugs to prerender, from `galleries` registry
 │   ├── news/+Page.mdx             ← News (/news) — card grid, content edited directly in MDX
 │   ├── mitgliedschaft/+Page.mdx   ← Membership info (/mitgliedschaft), German + English
-│   ├── kontakt/+Page.tsx          ← Contact page (/kontakt) — form `action=""` left blank, no backend yet
+│   ├── kontakt/+Page.tsx          ← Contact page (/kontakt) — email, postal address, Instagram link
 │   ├── impressum/+Page.mdx        ← Legal notice (/impressum)
 │   ├── datenschutz/+Page.mdx      ← Privacy policy (/datenschutz)
 │   ├── workshops-and-shows/+Page.mdx    ← Workshops index (/workshops-and-shows)
@@ -69,32 +72,33 @@ those belonged to an earlier, unrelated template and do not apply here.
 │   ├── baw-2025/+Page.mdx               ← Botanical Art Worldwide 2025
 │   ├── orchids-orchids-orchids/+Page.mdx ← WOC 2026 Dresden exhibition
 │   └── orchideen-ausstellung/+Page.mdx  ← Exhibitor CV list (links to CDN-hosted PDFs)
-├── public/                     ← Static assets (favicon, robots.txt, Satzung-VBKD.pdf, etc.)
-├── images/                     ← Local image staging folder, gitignored; source for GCore uploads
+├── public/                     ← Static assets (Satzung-VBKD.pdf)
+├── images/                     ← Local image directory (tracked in git); served at /images/* in dev & uploaded to GCore
 ├── scripts/                    ← One-off/maintenance Node scripts (see Section 9)
 ├── src/
 │   ├── components/
-│   │   ├── Header.tsx           ← Site nav (Startseite, Galerie, News, Workshops & Shows, Über uns, Mitgliedschaft, Kontakt)
-│   │   ├── Footer.tsx
-│   │   ├── NavLink.tsx
+│   │   ├── Header.tsx           ← Site nav (Galerie, News, Workshops, Über uns, Mitgliedschaft, Kontakt, Für Mitglieder)
+│   │   ├── Footer.tsx           ← Dark #1C2B24 site footer (Kontakt, Verein, Rechtliches)
+│   │   ├── HomePage.tsx         ← Main landing page sections
 │   │   └── ui/                  ← Small design-system components
-│   │       ├── Button.tsx
-│   │       ├── ButtonLink.tsx
-│   │       ├── CDNImage.tsx      ← Renders `${VITE_CDN_URL}/images/{srcPath}`
-│   │       ├── Content.tsx        ← Page-width container (`size`: default/sm/md)
+│   │       ├── CDNImage.tsx      ← Renders `${VITE_CDN_URL}/images/{srcPath}` (or `/images/{srcPath}` in dev)
 │   │       ├── GalleryCard.tsx    ← Card used on the gallery index
 │   │       ├── GalleryLightbox.tsx← PhotoSwipe wrapper + item (`GalleryLightboxWrapper`/`GalleryLightboxItem`)
 │   │       ├── Heading.tsx
-│   │       ├── Layout.tsx         ← `Grid`/`Col` helpers for multi-column gallery layouts
-│   │       └── Prose.tsx
+│   │       ├── Layout.tsx         ← `Grid`/`Col` helpers for page & gallery layouts
+│   │       ├── Prose.tsx
+│   │       └── Quote.tsx
 │   ├── data/
 │   │   └── galleries.ts         ← Single registry of all member galleries (slug, title, description, coverImage, Component)
 │   ├── layouts/
 │   │   └── RootLayout.tsx       ← Header + main + Footer wrapper
+│   ├── lib/
+│   │   └── cdn.ts               ← `cdnFileUrl()` helper for local dev vs CDN image URLs
 │   ├── styles/
 │   │   └── global.css           ← Tailwind directives + theme variables
 │   └── types/
 │       └── mdx.d.ts             ← TypeScript declarations for .mdx imports
+├── refactoring-plan.md          ← Planned structural refactors & medium/long-term improvements
 ├── vite.config.ts               ← Vite plugins: react, tailwind, mdx, vike
 ├── tsconfig.json / tsconfig.app.json / tsconfig.node.json
 └── package.json
@@ -137,11 +141,23 @@ list) import from this single registry.
 
 ## 5. MDX Pages
 
-MDX is used only for a handful of **static content pages** — there is no blog.
-Existing MDX pages: `pages/mitgliedschaft/+Page.mdx`, `pages/impressum/+Page.mdx`,
-`pages/datenschutz/+Page.mdx`. Each imports `Content`, `Heading`, and `Prose`
-from `src/components/ui` directly inside the `.mdx` file and mixes JSX with
-Markdown content.
+MDX is used for **14 static content pages** — there is no blog:
+
+- `pages/news/+Page.mdx`
+- `pages/mitgliedschaft/+Page.mdx`
+- `pages/impressum/+Page.mdx`, `pages/datenschutz/+Page.mdx`
+- `pages/workshops-and-shows/+Page.mdx`, `pages/workshops-in-hessen/+Page.mdx`,
+  `pages/workshops-in-bayern/+Page.mdx`, `pages/workshops-in-niedersachsen/+Page.mdx`,
+  `pages/workshops-in-thueringen/+Page.mdx`, `pages/botanische-aquarellmalerei/+Page.mdx`
+- `pages/ausstellung-marz-2023/+Page.mdx`,
+  `pages/vbkd-ausstellung-2024-in-seligenstadt/+Page.mdx`,
+  `pages/botanische-zeichnungen-von-bettina-bucker/+Page.mdx`,
+  `pages/baw-2025/+Page.mdx`, `pages/orchids-orchids-orchids/+Page.mdx`,
+  `pages/orchideen-ausstellung/+Page.mdx`
+
+Each imports layout and UI components (`Heading`, `Prose`, `Grid`, `Col`,
+`CDNImage`, `GalleryLightboxWrapper`/`GalleryLightboxItem`, etc.) directly
+inside the `.mdx` file and mixes JSX with Markdown content.
 
 The MDX pipeline uses two remark plugins configured in `vite.config.ts`:
 
@@ -255,14 +271,12 @@ pre-rendering actually runs and produces static HTML in `dist/client/`, plus a
 
 ---
 
-## 8. Contact Form
+## 8. Contact Page
 
-`pages/kontakt/+Page.tsx` renders a form with `action=""` (deliberately left
-blank — pending a future form-handling integration) and no `method`/backend
-wired up. There is no serverless function or third-party form backend (no
-Netlify Forms, no Formspree, `mailto:`, etc.). The page also lists the
-association's e-mail, postal address, and Instagram link directly (not just a
-form).
+`pages/kontakt/+Page.tsx` lists the association's e-mail address (with a
+GDPR/privacy processing notice), postal address, and Instagram link directly.
+There is no contact form, serverless function, or third-party form backend in
+the project.
 
 ---
 
@@ -301,25 +315,19 @@ are the source of truth going forward.
    not a commercial product — copy is in German (with English translations on
    some pages, e.g. home and membership), plain and informational.
 2. **Member galleries are the core content**: Every gallery is registered in
-   `src/data/galleries.ts` and rendered through the shared `Content`/`Grid`/
-   `Col`/`GalleryLightbox` primitives for visual consistency.
+   `src/data/galleries.ts` and rendered through the shared `Grid`/`Col`/
+   `GalleryLightbox` primitives for visual consistency.
 3. **Static-only**: No backend, no forms API, no CMS. Content changes mean
    editing `.tsx`/`.mdx` files directly and redeploying.
-4. **Performance**: Pre-render everything; lazy-load images; keep the image
+4. **Performance**: Pre-render everything; lazy-load below-the-fold images (use
+   `loading="eager"` for above-the-fold hero/header assets); keep the image
    pipeline simple (no runtime transforms) since GCore Object Storage serves
    files as-is.
-5. **Accessibility**: Semantic HTML, alt text on images, ARIA labels on
-   interactive elements (e.g. mobile nav toggle in `Header.tsx`).
+5. **Accessibility**: Semantic HTML, meaningful `alt` text on images, safe
+   external links (`rel="noopener noreferrer"`), and ARIA attributes on
+   interactive elements.
 6. **Legal pages required**: `impressum` (legal notice) and `datenschutz`
    (privacy policy) are required under German law and must stay accurate.
-
-### Known inconsistency to be aware of
-
-`pages/+Head.tsx` currently contains leftover placeholder copy from an
-earlier, unrelated template (references "Svetlana Lanse — Botanical Artist").
-It falls back to those hardcoded defaults only when a page doesn't set its own
-`config.title`/`config.description`, but the defaults themselves are stale and
-should be updated to VBKD-appropriate copy.
 
 ---
 
@@ -370,16 +378,19 @@ page) and `/vbkd-2023-archived/` / `/online2025/` (excluded per instruction —
 the latter's images lived on an external GitHub Pages repo, not the old site
 itself).
 
-| Area                              | Status                                                                                                         |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Page shells & routing             | ✅ Complete — home, uber-uns, mitglieder (+ per-member), news, mitgliedschaft, kontakt, impressum, datenschutz |
-| About / Home / Membership content | ✅ Real VBKD copy (German + English)                                                                           |
-| Layout (Header/Footer)            | ✅ Complete — responsive, mobile menu, nav links incl. Workshops & Shows                                       |
-| Member galleries                  | ✅ 8 members registered in `src/data/galleries.ts`, images via GCore CDN                                       |
-| News page                         | ✅ MDX card grid (`pages/news/+Page.mdx`), all known entries migrated                                          |
-| Workshops & Shows                 | ✅ Index + 4 regional pages + 1 online workshop, all MDX                                                       |
-| Exhibition/history pages          | ✅ Gründungs-Ausstellung, Seligenstadt 2024, Bettina Bücker, BAW 2025, WOC 2026 Orchids + CV list              |
-| Contact form                      | ⚠️ `action=""` left blank intentionally — needs a backend integration                                          |
-| `pages/+Head.tsx`                 | ⚠️ Stale placeholder copy from an earlier template — needs updating                                            |
-| GCore Object Storage/CDN          | ✅ Deploy script (`scripts/deploy-gcore.mjs`) configured and working                                           |
-| shadcn/ui, Mux, blog, shop        | ❌ Not part of this project                                                                                    |
+| Area                              | Status                                                                                                                               |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Page shells & routing             | ✅ Complete — home (`HomePage`), uber-uns, was-ist-botanische-kunst, mitglieder (+ per-member), news, mitgliedschaft, kontakt, legal |
+| About / Home / Membership content | ✅ Real VBKD copy (German + English)                                                                                                 |
+| Layout (Header/Footer)            | ✅ Complete — editorial `#F7F6F2` header with 7 nav links + dark `#1C2B24` footer                                                    |
+| Member galleries                  | ✅ 10 members registered in `src/data/galleries.ts`, images via GCore CDN                                                            |
+| News page                         | ✅ MDX card grid (`pages/news/+Page.mdx`), all known entries migrated                                                                |
+| Workshops & Shows                 | ✅ Index + 4 regional pages + 1 online workshop, all MDX                                                                             |
+| Exhibition/history pages          | ✅ Gründungs-Ausstellung, Seligenstadt 2024, Bettina Bücker, BAW 2025, WOC 2026 Orchids + CV list                                    |
+| Contact page                      | ✅ Direct e-mail, postal address, and Instagram link (no form backend)                                                               |
+| `pages/+Head.tsx`                 | ✅ VBKD OpenGraph / Twitter meta tags in place (favicon & per-page metadata tracked in `refactoring-plan.md`)                        |
+| GCore Object Storage/CDN          | ✅ Deploy script (`scripts/deploy-gcore.mjs`) configured and working                                                                 |
+| shadcn/ui, Mux, blog, shop        | ❌ Not part of this project                                                                                                          |
+
+See `refactoring-plan.md` for planned structural refactors and medium/long-term
+codebase improvements.

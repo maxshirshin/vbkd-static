@@ -81,6 +81,7 @@ export default function SophieCrossart() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://www.sophiecrossart.com"
               >
                 www.sophiecrossart.com
@@ -90,6 +91,7 @@ export default function SophieCrossart() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://www.instagram.com/sophiecrossart"
               >
                 www.instagram.com/sophiecrossart

@@ -1,8 +1,7 @@
-import { useState } from 'react'
-import { NavLink } from '@/components/NavLink'
+import { usePageContext } from 'vike-react/usePageContext'
 import { CDNImage } from '@/components/ui/CDNImage'
 
-const navigation = [
+const navLinks = [
   { label: 'Galerie', href: '/mitglieder' },
   { label: 'News', href: '/news' },
   { label: 'Workshops', href: '/workshops-and-shows' },
@@ -13,81 +12,50 @@ const navigation = [
 ]
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { urlPathname } = usePageContext()
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-sm h-[80px]">
-      <div className="container max-w-[var(--container-max)] mx-auto px-6 flex items-center justify-between h-full">
+    <header className="border-b border-[#7E5134]/35 bg-[#F7F6F2] font-['Inter'] text-[#1C2B24]">
+      <div className="mx-auto flex max-w-7xl flex-col items-center px-4 py-6 sm:px-8 lg:px-12">
         <a
           href="/"
-          className="flex items-center gap-3 leading-tight hover:opacity-80 transition-opacity !no-underline"
+          className="flex flex-col items-center gap-3 text-center !text-[#1C2B24] !no-underline sm:flex-row sm:text-left"
         >
           <CDNImage
             srcPath="logo.png"
-            alt="VBKD Vereinslogo"
-            className="min-w-15 w-15 h-15 object-contain"
+            alt="VBKD Logo"
+            loading="eager"
+            className="h-12 w-12 shrink-0 object-contain"
           />
-          <span className="flex flex-col pr-4">
-            <span className="text-xl tracking-[0.3em] uppercase font-heading text-primary-dark">
-              VBKD
-            </span>
-            <span className="inline md:hidden lg:inline text-xs tracking-[0.15em] uppercase text-text-muted">
-              Verein für Botanische Kunst
-            </span>
+          <span className="font-['Cormorant_Garamond'] text-xl font-semibold tracking-wide text-[#1C2B24] sm:text-2xl">
+            VBKD — Verein Botanische Kunst Deutschland e.V.
           </span>
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          {navigation.map((item) => (
-            <NavLink key={item.href} href={item.href}>
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        {/* Mobile menu button */}
-        <button
-          className="md:hidden p-2 text-primary-dark"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileMenuOpen}
+        <nav
+          aria-label="Hauptnavigation"
+          className="mt-5 flex w-full flex-wrap items-center justify-center gap-x-2 gap-y-2 border-t border-[#7E5134]/25 pt-4 sm:gap-x-4"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {mobileMenuOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={1.5}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            )}
-          </svg>
-        </button>
-      </div>
+          {navLinks.map((item) => {
+            const isExternal = item.href.startsWith('http')
+            const isActive =
+              !isExternal && (urlPathname === item.href || urlPathname.startsWith(`${item.href}/`))
 
-      {/* Mobile Navigation */}
-      {mobileMenuOpen && (
-        <nav className="md:hidden border-t border-border-light bg-surface px-6 py-4 space-y-3">
-          {navigation.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="block text-sm tracking-wide uppercase text-text-muted hover:text-primary transition-colors !no-underline"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                aria-current={isActive ? 'page' : undefined}
+                className={`inline-flex min-h-11 items-center justify-center rounded-sm px-3 py-2 text-base font-medium !text-[#1C2B24] !no-underline transition-colors hover:bg-[#FFFFFF] hover:!text-[#1C2B24]${isActive ? ' bg-[#FFFFFF]' : ''}`}
+              >
+                {item.label}
+              </a>
+            )
+          })}
         </nav>
-      )}
+      </div>
     </header>
   )
 }

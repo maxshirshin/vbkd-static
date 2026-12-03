@@ -100,6 +100,7 @@ export default function DrSabineLoos() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://www.sabine-loos.de/"
               >
                 www.sabine-loos.de
@@ -109,6 +110,7 @@ export default function DrSabineLoos() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://instagram.com/losbine"
               >
                 @losbine
@@ -118,6 +120,7 @@ export default function DrSabineLoos() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://www.facebook.com/drsabineloos"
               >
                 https://www.facebook.com/drsabineloos
@@ -127,6 +130,7 @@ export default function DrSabineLoos() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://www.tiktok.com/@sabineloosartist"
               >
                 @sabineloosartist

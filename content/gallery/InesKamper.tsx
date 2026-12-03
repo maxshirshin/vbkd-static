@@ -76,6 +76,7 @@ export default function InesKamper() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://www.instagram.com/ines_kamper2020"
               >
                 @ines_kamper2020

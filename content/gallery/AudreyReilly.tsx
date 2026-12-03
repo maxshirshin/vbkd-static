@@ -99,6 +99,7 @@ export default function AudreyReilly() {
             <a
               className="text-primary hover:underline"
               target="_blank"
+              rel="noopener noreferrer"
               href="https://audreyreillyart.com/"
             >
               audreyreillyart.com
@@ -108,6 +109,7 @@ export default function AudreyReilly() {
             <a
               className="text-primary hover:underline"
               target="_blank"
+              rel="noopener noreferrer"
               href="https://instagram.com/audrey.reilly"
             >
               @audrey.reilly

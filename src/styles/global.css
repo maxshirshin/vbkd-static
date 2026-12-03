@@ -80,15 +80,3 @@ a {
 a:hover {
   color: var(--color-accent);
 }
-
-.tile-image {
-  transition:
-    opacity 2000ms ease-in-out,
-    filter 300ms ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tile-image {
-    transition: filter 300ms ease;
-  }
-}

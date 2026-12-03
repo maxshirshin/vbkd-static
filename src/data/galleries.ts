@@ -16,7 +16,7 @@ export interface Gallery {
   slug: string
   title: string
   description: string
-  coverImage?: string // Cloudinary public ID
+  coverImage?: string // Path relative to CDN /images/ root
   Component: ComponentType
 }
 

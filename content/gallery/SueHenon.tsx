@@ -103,6 +103,7 @@ export default function SueHenon() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://www.atelierhenon.de/"
               >
                 www.atelierhenon.de

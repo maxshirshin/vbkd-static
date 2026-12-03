@@ -94,7 +94,12 @@ export default function KailinWeitkamper() {
             </p>
             <p>
               Website:{' '}
-              <a className="text-primary hover:underline" href="https://www.kailin.de/">
+              <a
+                className="text-primary hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.kailin.de/"
+              >
                 www.kailin.de
               </a>
             </p>
@@ -102,6 +107,8 @@ export default function KailinWeitkamper() {
               Instagram:{' '}
               <a
                 className="text-primary hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
                 href="https://www.instagram.com/kailin_sun_botanical_artist/"
               >
                 @kailin_sun_botanical_artist

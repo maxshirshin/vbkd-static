@@ -101,6 +101,7 @@ export default function KatjaKatholingBloss() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://katjakatholing-bloss.com"
               >
                 https://katjakatholing-bloss.com
@@ -111,6 +112,7 @@ export default function KatjaKatholingBloss() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://www.instagram.com/katjakatholingbloss"
               >
                 @katjakatholingbloss

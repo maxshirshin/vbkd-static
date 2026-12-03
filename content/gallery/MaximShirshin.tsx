@@ -65,10 +65,11 @@ export default function MaximShirshin() {
               Ich komme ursprünglich aus Moskau. An der Universität studierte ich Mathematik und
               Informatik und bin seit 2001 als Softwareentwickler tätig. Ich bin ein großer Fan
               meines IT-Berufs und habe an großen und spannenden Projekten für Unternehmen wie
-              Yandex, Zalando und Shopify gearbeitet. 2013 zog ich nach Berlin, Deutschland und
-              begann 2016 meine ersten Hobby-Experimente mit naturwissenschaftlicher Malerei. Jetzt
-              suche ich die perfekte Balance zwischen meiner Karriere im IT-Bereich und den
-              Herausforderungen der botanischen Kunst.
+              Yandex, Zalando, Shopify, Miro, Meta (Facebook) und JPMorgan Chase gearbeitet. 2013
+              zog ich nach Berlin, Deutschland und begann 2016 meine ersten Hobby-Experimente mit
+              naturwissenschaftlicher Malerei. Seit 2024 wohne und arbeite ich in London,
+              Großbritannien. Jetzt suche ich die perfekte Balance zwischen meiner Karriere im
+              IT-Bereich und den Herausforderungen der botanischen Kunst.
             </Quote>
             <p>
               Maxim arbeitet mit Aquarellfarben und Farbstiften. Er interessiert sich auch für
@@ -89,6 +90,7 @@ export default function MaximShirshin() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://instagram.com/max.shirshin"
               >
                 @max.shirshin
@@ -99,6 +101,7 @@ export default function MaximShirshin() {
               <a
                 className="text-primary hover:underline"
                 target="_blank"
+                rel="noopener noreferrer"
                 href="https://bit.ly/shirshin-ebook"
               >
                 https://bit.ly/shirshin-ebook
