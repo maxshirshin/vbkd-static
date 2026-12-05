@@ -1,0 +1,30 @@
+@theme {
+  /* Editorial botanical color palette */
+  --color-primary: #295641;
+  --color-primary-light: #3a6f56;
+  --color-primary-dark: #1c2b24;
+  --color-secondary: #8b7355;
+  --color-secondary-light: #a6896a;
+  --color-secondary-dark: #6b5740;
+  --color-accent: #7e5134;
+  --color-accent-light: #a37455;
+  --color-accent-dark: #5f3c25;
+  --color-background: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e9efea;
+  --color-text: #1c2b24;
+  --color-text-muted: #4e5b54;
+  --color-text-light: #6b7972;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #d5e0d9;
+  --color-border: #d9cfc4;
+  --color-border-light: #e9e4dc;
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', 'Georgia', serif;
+  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
+
+  /* Spacing */
+  --container-max: 1200px;
+  --header-height: 80px;
+}

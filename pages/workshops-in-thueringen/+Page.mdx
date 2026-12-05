@@ -1,20 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { CDNImage } from '@/components/ui/CDNImage'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Workshops in Thüringen"
+description: "Pfingst-Workshop für botanische Kunst von Dr. Sabine Loos in Rudolstadt, Thüringen."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-4">
-          Workshops in Thüringen
-        </Heading>
-      </Col>
-      {children}
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title} headingClassName="text-center mb-4">
 
 <Col lg={12} md={12} sm={12}>
 
@@ -37,3 +26,5 @@ Weitere Infos auf [www.sabine-loos.de](https://www.sabine-loos.de/)
 
 <Heading as="h3" className="mt-8">Workshop von Sabine Loos am Pfingstwochenende</Heading>
 </Col>
+
+</PageShell>

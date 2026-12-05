@@ -25,7 +25,7 @@ Storage / Edge CDN (not Netlify).
 | Build tool       | Vite                                  | 7.x                                                                              |
 | SSR / SSG        | Vike                                  | Pre-rendered (SSG) by default                                                    |
 | Styling          | Tailwind CSS                          | v4 (via `@tailwindcss/vite`)                                                     |
-| MDX pages        | MDX                                   | `@mdx-js/rollup` with remark-frontmatter (static legal/info pages only, no blog) |
+| MDX pages        | MDX                                   | `@mdx-js/rollup` + `@mdx-js/react` (`MDXProvider` + remark-frontmatter)          |
 | Gallery lightbox | react-photoswipe-gallery / photoswipe | Full-size image viewer for member galleries                                      |
 | Image hosting    | GCore Object Storage                  | S3-compatible; images served via CDN URL, no on-the-fly transforms               |
 | Hosting          | GCore Object Storage + Edge CDN       | Static deploy via custom S3-compatible upload script                             |
@@ -41,8 +41,6 @@ those belonged to an earlier, unrelated template and do not apply here.
 
 ```
 ├── AGENTS.md                  ← You are here
-├── content/
-│   └── gallery/                ← One .tsx component per member gallery (hand-authored/generated)
 ├── pages/                      ← Vike file-system routing (URLs mirror the old verein-botanischekunst.de site)
 │   ├── +config.ts              ← Global Vike config (prerender, title, description, lang: 'de')
 │   ├── +Head.tsx                ← Default <head> meta tags (OpenGraph / Twitter)
@@ -56,7 +54,7 @@ those belonged to an earlier, unrelated template and do not apply here.
 │   ├── mitglieder/+Page.tsx      ← Gallery index (/mitglieder) — lists all members as GalleryCards
 │   ├── @slug/                    ← Individual member gallery pages at root (e.g. /maxim-shirshin)
 │   │   ├── +route.ts              ← Route string: /@slug (lowest precedence — literal pages always win)
-│   │   ├── +Page.tsx              ← Renders the matching member's gallery Component
+│   │   ├── +Page.tsx              ← Renders `<MemberGallery member={gallery} />`
 │   │   └── +onBeforePrerenderStart.ts ← Provides slugs to prerender, from `galleries` registry
 │   ├── news/+Page.mdx             ← News (/news) — card grid, content edited directly in MDX
 │   ├── mitgliedschaft/+Page.mdx   ← Membership info (/mitgliedschaft), German + English
@@ -74,30 +72,42 @@ those belonged to an earlier, unrelated template and do not apply here.
 │   └── orchideen-ausstellung/+Page.mdx  ← Exhibitor CV list (links to CDN-hosted PDFs)
 ├── public/                     ← Static assets (Satzung-VBKD.pdf)
 ├── images/                     ← Local image directory (tracked in git); served at /images/* in dev & uploaded to GCore
-├── scripts/                    ← One-off/maintenance Node scripts (see Section 9)
+├── scripts/                    ← Maintenance & build/snapshot Node scripts (see Section 9)
+├── snapshots/                  ← Generated isolated pure HTML + CSS Header/Footer snapshots for the Members Area
 ├── src/
 │   ├── components/
-│   │   ├── Header.tsx           ← Site nav (Galerie, News, Workshops, Über uns, Mitgliedschaft, Kontakt, Für Mitglieder)
+│   │   ├── Header.tsx           ← Site nav (`Header` + pure `HeaderView` for snapshot export)
 │   │   ├── Footer.tsx           ← Dark #1C2B24 site footer (Kontakt, Verein, Rechtliches)
-│   │   ├── HomePage.tsx         ← Main landing page sections
+│   │   ├── HomePage.tsx         ← Composes sections under `src/components/home/`
+│   │   ├── gallery/
+│   │   │   └── MemberGallery.tsx ← Shared data-driven member gallery layout
+│   │   ├── home/                ← Landing page section components & shared home primitives
+│   │   ├── mdx/
+│   │   │   └── MdxProvider.tsx  ← `@mdx-js/react` provider with element mappings & UI shortcodes
 │   │   └── ui/                  ← Small design-system components
+│   │       ├── ButtonLink.tsx    ← Shared editorial CTA link (`primary`, `secondary`, `outline`, `outline-light`)
 │   │       ├── CDNImage.tsx      ← Renders `${VITE_CDN_URL}/images/{srcPath}` (or `/images/{srcPath}` in dev)
 │   │       ├── GalleryCard.tsx    ← Card used on the gallery index
 │   │       ├── GalleryLightbox.tsx← PhotoSwipe wrapper + item (`GalleryLightboxWrapper`/`GalleryLightboxItem`)
 │   │       ├── Heading.tsx
 │   │       ├── Layout.tsx         ← `Grid`/`Col` helpers for page & gallery layouts
+│   │       ├── PageShell.tsx      ← Shared MDX page title + optional `<Prose>` shell
 │   │       ├── Prose.tsx
 │   │       └── Quote.tsx
 │   ├── data/
-│   │   └── galleries.ts         ← Single registry of all member galleries (slug, title, description, coverImage, Component)
+│   │   ├── galleries.ts         ← Single typed registry of all member galleries, artworks, bios & home showcases
+│   │   ├── membership.ts        ← Membership types and benefits for the landing page
+│   │   ├── news.ts              ← Featured news cards for the landing page
+│   │   └── workshops.ts         ← Regional workshop links for the landing page
 │   ├── layouts/
-│   │   └── RootLayout.tsx       ← Header + main + Footer wrapper
+│   │   └── RootLayout.tsx       ← Header + MdxProvider(main) + Footer wrapper
 │   ├── lib/
 │   │   └── cdn.ts               ← `cdnFileUrl()` helper for local dev vs CDN image URLs
 │   ├── styles/
-│   │   └── global.css           ← Tailwind directives + theme variables
+│   │   ├── theme.css            ← Shared Tailwind `@theme` design tokens
+│   │   └── global.css           ← Fontsource imports, Tailwind, theme import, and `@layer base` element rules
 │   └── types/
-│       └── mdx.d.ts             ← TypeScript declarations for .mdx imports
+│       └── mdx.d.ts             ← TypeScript declarations for .mdx imports (`title`, `description`, `lang?`)
 ├── refactoring-plan.md          ← Planned structural refactors & medium/long-term improvements
 ├── vite.config.ts               ← Vite plugins: react, tailwind, mdx, vike
 ├── tsconfig.json / tsconfig.app.json / tsconfig.node.json
@@ -129,19 +139,19 @@ String, so this can never collide with any other literal top-level page.
 
 `pages/@slug/+onBeforePrerenderStart.ts` reads slugs from the `galleries`
 array in `src/data/galleries.ts` and returns `/{slug}` for each. Adding a new
-member gallery means:
+member gallery means adding a typed `GalleryMember` entry (with `slug`, `title`,
+`description`, `coverImage`, `artworks`, `bioBlocks`, optional `links` and
+`portrait`) to `src/data/galleries.ts`.
 
-1. Creating a `.tsx` component in `content/gallery/` (see Section 6 for the pattern).
-2. Importing and registering it (slug, title, description, coverImage) in `src/data/galleries.ts`.
-
-All consumers (gallery index at `/mitglieder`, the `@slug` page, prerender
-list) import from this single registry.
+All consumers (gallery index at `/mitglieder`, the `@slug` page via
+`MemberGallery`, the homepage showcases via `getFeaturedArtworks`, and the
+prerender list) import from this single registry.
 
 ---
 
 ## 5. MDX Pages
 
-MDX is used for **14 static content pages** — there is no blog:
+MDX is used for **16 static content pages** — there is no blog:
 
 - `pages/news/+Page.mdx`
 - `pages/mitgliedschaft/+Page.mdx`
@@ -155,71 +165,40 @@ MDX is used for **14 static content pages** — there is no blog:
   `pages/baw-2025/+Page.mdx`, `pages/orchids-orchids-orchids/+Page.mdx`,
   `pages/orchideen-ausstellung/+Page.mdx`
 
-Each imports layout and UI components (`Heading`, `Prose`, `Grid`, `Col`,
-`CDNImage`, `GalleryLightboxWrapper`/`GalleryLightboxItem`, etc.) directly
-inside the `.mdx` file and mixes JSX with Markdown content.
+Shared UI components (`Heading`, `Prose`, `Grid`, `Col`, `CDNImage`,
+`GalleryLightboxWrapper`/`GalleryLightboxItem`, `Quote`, `ButtonLink`,
+`PageShell`) and standard Markdown elements (`h1`–`h4`, `hr`, external `a`) are
+provided globally via `MdxProvider` (`src/components/mdx/MdxProvider.tsx`) in
+`RootLayout.tsx`. Each `.mdx` page defines YAML frontmatter (`title`,
+`description`) and wraps its content in `<PageShell title={frontmatter.title}>`.
 
-The MDX pipeline uses two remark plugins configured in `vite.config.ts`:
+The MDX pipeline uses two remark plugins and `providerImportSource: '@mdx-js/react'`
+configured in `vite.config.ts`:
 
-1. `remark-frontmatter` — parses an optional YAML frontmatter block.
+1. `remark-frontmatter` — parses the YAML frontmatter block.
 2. `remark-mdx-frontmatter` (with `{ name: 'frontmatter' }`) — exposes parsed
    YAML as a named export called `frontmatter`.
 
 TypeScript types for `.mdx` imports are declared in `src/types/mdx.d.ts`
-(currently modeled after a blog-style frontmatter shape with `title`, `slug`,
-`date`, `excerpt`, `lang` — update this if MDX pages start using different
-frontmatter fields).
+(`title`, `description`, `lang?`).
 
 ---
 
 ## 6. Member Galleries
 
-Each member gallery is a hand-authored/generated `.tsx` file in
-`content/gallery/` (e.g. `MaximShirshin.tsx`). The typical pattern:
+Member galleries are data-driven in `src/data/galleries.ts` and rendered
+through `src/components/gallery/MemberGallery.tsx` from `pages/@slug/+Page.tsx`.
 
-```tsx
-import { Prose } from '@/components/ui/Prose'
-import { GalleryLightboxWrapper, GalleryLightboxItem } from '@/components/ui/GalleryLightbox'
-import { Grid, Col } from '@/components/ui/Layout'
-
-export default function MaximShirshin() {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <GalleryLightboxWrapper>
-          <Grid contained={false}>
-            <Col>
-              <GalleryLightboxItem
-                localPreview="gallery/maxim-shirshin/image-1.jpg"
-                localFull="gallery/maxim-shirshin/image-1-full.jpg"
-                alt=""
-                title="Rote Papageitulpe, Tulipa x gesneriana"
-                width={1080}
-                height={1350}
-              />
-              <Prose className="text-center text-sm">
-                <p>Rote Papageitulpe, Tulipa x gesneriana</p>
-              </Prose>
-            </Col>
-            {/* ...more <Col> items */}
-          </Grid>
-        </GalleryLightboxWrapper>
-      </Col>
-    </Grid>
-  )
-}
-```
-
-- `localPreview` / `localFull` are image paths relative to the CDN's
-  `/images/` root (matching files under the local `images/` staging folder).
+- `preview` / `full` (mapped to `localPreview` / `localFull`) are image paths
+  relative to the CDN's `/images/` root (matching files under the local `images/`
+  staging folder).
 - `GalleryLightboxItem` renders the preview via `CDNImage` and opens a
   PhotoSwipe lightbox with the full-resolution image when `localFull` is set;
   if omitted, the image is not clickable.
 - `Grid`/`Col` (in `src/components/ui/Layout.tsx`) provide simple responsive
   column spans (`sm`/`md`/`lg` props map to Tailwind `col-span-*` classes).
-
-Several one-off scripts in `scripts/` were used to scrape the previous VBKD
-site and generate these gallery components — see Section 9.
+- Artworks marked with `featuredOnHome` (`slot: 'hero' | 'works'`) are also
+  surfaced on the homepage via `getFeaturedArtworks()`.
 
 ---
 
@@ -282,19 +261,18 @@ the project.
 
 ## 9. Maintenance Scripts
 
-`scripts/` contains a couple of small utilities (run directly with `node
-scripts/<name>.mjs`, not wired into `package.json`):
+`scripts/` contains utilities for deployment, asset downloads, and embed snapshot generation:
 
-| Script                | Purpose                                                                                                                                             |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `deploy-gcore.mjs`    | Uploads `dist/client/` + `images/` to GCore Object Storage (`npm run deploy`)                                                                       |
-| `download-assets.mjs` | Generic downloader: takes a JSON manifest of `{ url, dest }` pairs and saves files under `images/`. Useful for fetching any future image/PDF assets |
+| Script                        | Purpose                                                                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `deploy-gcore.mjs`            | Uploads `dist/client/` + `images/` to GCore Object Storage (`npm run deploy`)                                                                       |
+| `download-assets.mjs`         | Generic downloader: takes a JSON manifest of `{ url, dest }` pairs and saves files under `images/`. Useful for fetching any future image/PDF assets |
+| `generate-embed-snapshots.mjs`| Generates standalone scoped HTML + CSS snapshots of `HeaderView` and `Footer` into `snapshots/` (`npm run generate:snapshots`)                      |
 
 The one-off scraping scripts and raw scraped source data used to migrate
 content from the previous WordPress-based VBKD site
-(`https://www.verein-botanischekunst.de`) have been removed now that the
-migration is complete — `content/gallery/*.tsx` and `src/data/galleries.ts`
-are the source of truth going forward.
+(`https://www.verein-botanischekunst.de`) have been removed, and `src/data/galleries.ts`
+is the source of truth going forward.
 
 ---
 
@@ -302,10 +280,12 @@ are the source of truth going forward.
 
 - **Tailwind CSS v4** — use utility classes in JSX.
 - **CSS variables** for theme colours and container width — defined in
-  `src/styles/global.css` under `@theme`. Reference as
-  `var(--color-primary)`, `var(--container-max)`, etc.
-- Prefer `style={{ color: 'var(--color-...)' }}` for theme colours that
-  Tailwind v4 doesn't have direct utilities for.
+  `src/styles/theme.css` under `@theme` (imported by `src/styles/global.css`
+  and `scripts/generate-embed-snapshots.mjs`). Reference as
+  `var(--color-primary)`, `var(--container-max)`, etc., or via Tailwind tokens
+  (`bg-background`, `text-primary-dark`, `border-accent/30`, `font-heading`).
+- Base element styles (`body`, `h1`–`h6`, `a`) are wrapped in `@layer base` in
+  `src/styles/global.css` so Tailwind utilities apply without `!important`.
 
 ---
 
@@ -333,14 +313,15 @@ are the source of truth going forward.
 
 ## 12. Development Workflow
 
-| Command           | What it does                                                    |
-| ----------------- | --------------------------------------------------------------- |
-| `npm run dev`     | Starts Vite dev server (default `localhost:5173`)               |
-| `npm run build`   | Type-check (`tsc -b`) + `vike build` (SSG pre-render all pages) |
-| `npm run preview` | Preview the production build locally (`vite preview`)           |
-| `npm run lint`    | Run ESLint                                                      |
-| `npm run format`  | Run Prettier over `**/*.{ts,tsx,css,json,md,mdx}`               |
-| `npm run deploy`  | Upload `dist/client/` + `images/` to GCore Object Storage       |
+| Command                      | What it does                                                    |
+| ---------------------------- | --------------------------------------------------------------- |
+| `npm run dev`                | Starts Vite dev server (default `localhost:5173`)               |
+| `npm run build`              | Type-check (`tsc -b`) + `vike build` (SSG pre-render all pages) |
+| `npm run preview`            | Preview the production build locally (`vite preview`)           |
+| `npm run lint`               | Run ESLint                                                      |
+| `npm run format`             | Run Prettier over `**/*.{ts,tsx,css,json,md,mdx}`               |
+| `npm run generate:snapshots` | Generate isolated HTML + CSS Header/Footer snapshots in `snapshots/` |
+| `npm run deploy`             | Upload `dist/client/` + `images/` to GCore Object Storage       |
 
 ESLint is configured with `eslint-plugin-react-hooks`,
 `eslint-plugin-react-refresh`, and `eslint-plugin-prettier`/
@@ -356,9 +337,7 @@ ESLint is configured with `eslint-plugin-react-hooks`,
   sync:
   - `vite.config.ts` → `resolve.alias` (for build resolution)
   - `tsconfig.app.json` → `paths` + `baseUrl` (for type-checking & IDE)
-- **Include scope**: `tsconfig.app.json` includes `["src", "pages", "content"]`.
-  The `content` directory must be included for gallery/MDX type declarations
-  to work.
+- **Include scope**: `tsconfig.app.json` includes `["src", "pages"]`.
 - **Strict mode**: Enabled, with `noUnusedLocals` and `noUnusedParameters`.
 
 ---

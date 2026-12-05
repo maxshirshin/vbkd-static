@@ -1,20 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { CDNImage } from '@/components/ui/CDNImage'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Ein Klostergarten: VBKD-Ausstellung 2024 in Seligenstadt"
+description: "VBKD-Jahresausstellung 2024 „Ein Klostergarten“ in Seligenstadt mit Informationen zu Ausstellungsort, Öffnungszeiten und ausstellenden Mitgliedern."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-8">
-          Ein Klostergarten: VBKD-Ausstellung 2024 in Seligenstadt
-        </Heading>
-      </Col>
-      {children}
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title}>
 
 <Col lg={12} md={12} sm={12}>
   <Grid contained={false}>
@@ -106,3 +95,5 @@ export default function Page({ children }) {
   </Col>
 </Grid>
 </Col>
+
+</PageShell>

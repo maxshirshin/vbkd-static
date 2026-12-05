@@ -1,26 +1,42 @@
-export function Footer() {
+function resolveHref(href: string, baseUrl?: string) {
+  if (
+    !baseUrl ||
+    href.startsWith('http://') ||
+    href.startsWith('https://') ||
+    href.startsWith('mailto:')
+  ) {
+    return href
+  }
+  const normalizedBase = baseUrl.replace(/\/$/, '')
+  const normalizedPath = href.startsWith('/') ? href : `/${href}`
+  return `${normalizedBase}${normalizedPath}`
+}
+
+export interface FooterProps {
+  baseUrl?: string
+}
+
+export function Footer({ baseUrl }: FooterProps = {}) {
   return (
-    <footer className="border-t border-[#7E5134]/40 bg-[#1C2B24] font-['Inter'] text-[#FFFFFF]">
+    <footer className="border-t border-accent/40 bg-primary-dark font-body text-on-dark">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-['Cormorant_Garamond'] text-2xl font-semibold text-[#FFFFFF]">
-              VBKD e.V.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#D5E0D9]">
+            <p className="font-heading text-2xl font-semibold text-on-dark">VBKD e.V.</p>
+            <p className="mt-3 text-sm leading-relaxed text-on-dark-muted">
               Verein Botanische Kunst Deutschland e.V.
             </p>
           </div>
 
           <div>
-            <h2 className="!font-['Inter'] !text-sm !leading-normal !font-semibold tracking-[0.12em] !text-[#D5E0D9] uppercase">
+            <h2 className="font-body text-sm leading-normal font-semibold tracking-[0.12em] text-on-dark-muted uppercase">
               Kontakt
             </h2>
-            <div className="mt-3 space-y-2 text-sm text-[#D5E0D9]">
+            <div className="mt-3 space-y-2 text-sm text-on-dark-muted">
               <p>
                 <a
                   href="mailto:info@verein-botanischekunst.de"
-                  className="inline-block py-1 !text-[#FFFFFF] !no-underline hover:opacity-80"
+                  className="inline-block py-1 text-on-dark no-underline hover:text-on-dark hover:opacity-80"
                 >
                   info@verein-botanischekunst.de
                 </a>
@@ -36,30 +52,30 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="!font-['Inter'] !text-sm !leading-normal !font-semibold tracking-[0.12em] !text-[#D5E0D9] uppercase">
+            <h2 className="font-body text-sm leading-normal font-semibold tracking-[0.12em] text-on-dark-muted uppercase">
               Verein
             </h2>
             <ul className="mt-3 space-y-1 text-base">
               <li>
                 <a
-                  href="/uber-uns"
-                  className="inline-flex min-h-10 items-center !text-[#FFFFFF] !no-underline hover:opacity-80"
+                  href={resolveHref('/uber-uns', baseUrl)}
+                  className="inline-flex min-h-10 items-center text-on-dark no-underline hover:text-on-dark hover:opacity-80"
                 >
                   Über uns
                 </a>
               </li>
               <li>
                 <a
-                  href="/mitgliedschaft"
-                  className="inline-flex min-h-10 items-center !text-[#FFFFFF] !no-underline hover:opacity-80"
+                  href={resolveHref('/mitgliedschaft', baseUrl)}
+                  className="inline-flex min-h-10 items-center text-on-dark no-underline hover:text-on-dark hover:opacity-80"
                 >
                   Mitgliedschaft
                 </a>
               </li>
               <li>
                 <a
-                  href="/Satzung-VBKD.pdf"
-                  className="inline-flex min-h-10 items-center !text-[#FFFFFF] !no-underline hover:opacity-80"
+                  href={resolveHref('/Satzung-VBKD.pdf', baseUrl)}
+                  className="inline-flex min-h-10 items-center text-on-dark no-underline hover:text-on-dark hover:opacity-80"
                 >
                   Satzung (PDF)
                 </a>
@@ -68,30 +84,30 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="!font-['Inter'] !text-sm !leading-normal !font-semibold tracking-[0.12em] !text-[#D5E0D9] uppercase">
+            <h2 className="font-body text-sm leading-normal font-semibold tracking-[0.12em] text-on-dark-muted uppercase">
               Rechtliches
             </h2>
             <ul className="mt-3 space-y-1 text-base">
               <li>
                 <a
-                  href="/impressum"
-                  className="inline-flex min-h-10 items-center !text-[#FFFFFF] !no-underline hover:opacity-80"
+                  href={resolveHref('/impressum', baseUrl)}
+                  className="inline-flex min-h-10 items-center text-on-dark no-underline hover:text-on-dark hover:opacity-80"
                 >
                   Impressum
                 </a>
               </li>
               <li>
                 <a
-                  href="/datenschutz"
-                  className="inline-flex min-h-10 items-center !text-[#FFFFFF] !no-underline hover:opacity-80"
+                  href={resolveHref('/datenschutz', baseUrl)}
+                  className="inline-flex min-h-10 items-center text-on-dark no-underline hover:text-on-dark hover:opacity-80"
                 >
                   Datenschutz
                 </a>
               </li>
               <li>
                 <a
-                  href="/kontakt"
-                  className="inline-flex min-h-10 items-center !text-[#FFFFFF] !no-underline hover:opacity-80"
+                  href={resolveHref('/kontakt', baseUrl)}
+                  className="inline-flex min-h-10 items-center text-on-dark no-underline hover:text-on-dark hover:opacity-80"
                 >
                   Kontaktseite
                 </a>
@@ -100,7 +116,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-[#FFFFFF]/20 pt-6 text-sm text-[#D5E0D9]">
+        <div className="mt-10 border-t border-on-dark/20 pt-6 text-sm text-on-dark-muted">
           Urheberrecht © {new Date().getFullYear()} Verein Botanische Kunst Deutschland e.V. Alle
           Rechte vorbehalten.
         </div>

@@ -3,11 +3,8 @@ declare module '*.mdx' {
 
   export const frontmatter: {
     title: string
-    slug: string
-    date: string
-    excerpt: string
+    description: string
     lang?: string
-    [key: string]: unknown
   }
 
   const MDXComponent: ComponentType

@@ -1,20 +1,11 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Lebensläufe von Künstler/innen in der Ausstellung »Orchids, Orchids, Orchids...« 2026"
+description: "Übersicht und Lebensläufe der ausstellenden Künstlerinnen und Künstler der Ausstellung »Orchids, Orchids, Orchids...« 2026 in Dresden."
+---
+
 import { cdnFileUrl } from '@/lib/cdn'
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-8">
-          Lebensläufe von Künstler/innen in der Ausstellung »Orchids, Orchids, Orchids...« 2026
-        </Heading>
-      </Col>
-      {children}
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title}>
 
 <Col lg={12} md={12} sm={12}>
   <Grid contained={false}>
@@ -318,3 +309,5 @@ export default function Page({ children }) {
     </Col>
   </Grid>
 </Col>
+
+</PageShell>

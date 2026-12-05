@@ -1,19 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Workshops in Hessen"
+description: "Wochenendworkshops und Privatunterricht in botanischem Malen und Zeichnen von Sue Hénon in Dieburg, Hessen."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-4">
-          Workshops in Hessen
-        </Heading>
-        <Prose>{children}</Prose>
-      </Col>
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title} prose headingClassName="text-center mb-4">
 
 **Botanisches Malen/Zeichnen mit Buntstiften und Graphit (auch Aquarell)**
 
@@ -40,3 +30,5 @@ Instagram: [@henonsue](https://www.instagram.com/henonsue)
 ### Workshop von Sue Hénon
 
 Siehe die Galerie von [Sue Hénon](/sue-henon) für Beispiele ihrer Arbeit.
+
+</PageShell>

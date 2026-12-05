@@ -1,20 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { GalleryLightboxWrapper, GalleryLightboxItem } from '@/components/ui/GalleryLightbox'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Botanische Zeichnungen von Bettina Bücker"
+description: "Ausstellung „Schau genau hin!“ mit botanischen Zeichnungen von Bettina Bücker in der Hauptkirche St. Nikolai, Hamburg."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-8">
-          Botanische Zeichnungen von Bettina Bücker
-        </Heading>
-      </Col>
-      {children}
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title}>
 
 <Col lg={12} md={12} sm={12}>
   <GalleryLightboxWrapper>
@@ -58,3 +47,5 @@ Instagram: [@studio_b_hh](https://instagram.com/studio_b_hh)
 </Prose>
 
 </Col>
+
+</PageShell>

@@ -1,20 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { CDNImage } from '@/components/ui/CDNImage'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Neuigkeiten"
+description: "Aktuelle Neuigkeiten, Ausstellungen, Journal-Ausgaben und Newsletter des Vereins Botanische Kunst Deutschland e.V."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-4">
-          Neuigkeiten
-        </Heading>
-      </Col>
-      {children}
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title} headingClassName="text-center mb-4">
 
 <Col lg={4} md={12} sm={12}>
   <CDNImage
@@ -165,3 +154,5 @@ export default function Page({ children }) {
 
   </Prose>
 </Col>
+
+</PageShell>

@@ -1,20 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { CDNImage } from '@/components/ui/CDNImage'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Workshops in Bayern"
+description: "Botanische Aquarell- und Grafit-Workshops, 30-Stunden-Kurse und Einzelcoaching von Katja Katholing-Bloss in Bayern."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-4">
-          Workshops in Bayern
-        </Heading>
-      </Col>
-      {children}
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title} headingClassName="text-center mb-4">
 
 <Col lg={12} md={12} sm={12}>
 
@@ -64,3 +53,5 @@ Für meine weiteren nationalen oder internationalen Workshops, schauen Sie gerne
     </Col>
   </Grid>
 </Col>
+
+</PageShell>

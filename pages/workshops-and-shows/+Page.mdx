@@ -1,19 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Workshops"
+description: "Workshops vor Ort nach Bundesländern und Online-Unterricht in botanischer Kunst von VBKD-Künstlerinnen und -Künstlern."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-4">
-          Workshops
-        </Heading>
-        <Prose>{children}</Prose>
-      </Col>
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title} prose headingClassName="text-center mb-4">
 
 Workshops vor Ort und online von Künstlern im deutschsprachigen Raum.
 
@@ -29,3 +19,5 @@ Hier findest du nach Bundesländern geordneten Präsenzunterricht in botanischer
 ## Onlineunterricht
 
 - [Botanische Aquarellmalerei: realistisches Malen nach der Natur](/botanische-aquarellmalerei) mit Sophie Crossart
+
+</PageShell>

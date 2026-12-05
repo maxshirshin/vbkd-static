@@ -1,11 +1,11 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { CDNImage } from '@/components/ui/CDNImage'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Mitgliedschaft"
+description: "Informationen zu Mitgliedschaftsarten, Mitgliedsbeiträgen und Vorteilen einer Mitgliedschaft im Verein Botanische Kunst Deutschland e.V."
+---
 
-<Grid>
+<PageShell title={frontmatter.title}>
+
 <Col lg={12} md={12} sm={12}>
-<Heading as="h1" className="text-center mb-8">Mitgliedschaft</Heading>
 <Prose>
 
 Du interessierst dich für botanische Kunst? Unser gemeinnütziger Verein setzt sich für die Förderung der botanischen Kunst und ihrer Künstler in Deutschland ein. Wenn du dieses Ziel unterstützen möchtest und deinen Wohnsitz in Deutschland hast, bist du bei uns herzlich willkommen!
@@ -110,4 +110,5 @@ Nimm Kontakt auf oder schicke uns eine E-Mail an [mitgliedschaft@verein-botanisc
       </p>
     </Prose>
   </Col>
-</Grid>
+
+</PageShell>

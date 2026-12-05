@@ -1,20 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { CDNImage } from '@/components/ui/CDNImage'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Botanical Art Worldwide 2025 – Die Vielfalt der Nutzpflanzen / The Diversity of Crops"
+description: "Informationen zum zweiten Botanical Art Worldwide Project 2025 zum Thema Nutzpflanzenvielfalt mit Ausstellungs-Infos und beteiligten VBKD-Künstler*innen."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-8">
-          Botanical Art Worldwide 2025 – Die Vielfalt der Nutzpflanzen / The Diversity of Crops
-        </Heading>
-      </Col>
-      {children}
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title}>
 
 <Col lg={12} md={12} sm={12}>
 
@@ -293,3 +282,5 @@ The second Botanical Art Worldwide Project shines a spotlight on biodiversity in
   </Col>
 </Grid>
 </Col>
+
+</PageShell>

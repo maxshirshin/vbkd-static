@@ -1,21 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { CDNImage } from '@/components/ui/CDNImage'
-import { GalleryLightboxWrapper, GalleryLightboxItem } from '@/components/ui/GalleryLightbox'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Gründungs-Ausstellung"
+description: "Erste Ausstellung des Vereins Botanische Kunst Deutschland in Rudolstadt mit Werken der Gründungsmitglieder und historischen Pflanzenporträts."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-8">
-          Gründungs-Ausstellung
-        </Heading>
-      </Col>
-      {children}
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title}>
 
 <Col lg={12} md={12} sm={12}>
 
@@ -123,3 +111,5 @@ Daniel Rupić, [Sophie Crossart](/sophie-crossart), [Sue Hénon](/sue-henon), [I
 
 <CDNImage srcPath="ausstellung-marz-2023/kupferstiche.jpg" alt="Kupferstiche von Dr. Michael Gutheil" className="w-full max-w-2xl mx-auto h-auto object-contain mt-8" />
 </Col>
+
+</PageShell>

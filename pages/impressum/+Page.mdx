@@ -1,20 +1,9 @@
-import { Prose } from '@/components/ui/Prose'
-import { Heading } from '@/components/ui/Heading'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Impressum"
+description: "Impressum, Geschäftsadresse, Vorstand und rechtliche Hinweise des Vereins Botanische Kunst Deutschland e.V."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Prose className="max-w-3xl mx-auto">{children}</Prose>
-      </Col>
-    </Grid>
-  )
-}
-
-<Heading as="h1" className="text-center mb-8">
-  Impressum
-</Heading>
+<PageShell title={frontmatter.title} prose proseClassName="max-w-3xl mx-auto">
 
 ## Impressum
 
@@ -81,3 +70,5 @@ Der Inhalt und die Struktur unserer Webseite sind urheberrechtlich geschützt. D
 Wir sind bemüht, auf unserer Website die Urheberrechte der verwendeten Elemente zu beachten, selbst erstellte Elemente zu nutzen oder auf lizenzfreie Elemente zurückzugreifen. Sollte sich auf unserer Website dennoch ein ungekennzeichnetes oder durch ein fremdes Copyright geschütztes Element befinden, so konnte das Copyright nicht einwandfrei festgestellt werden oder das Copyright wurde falsch übermittelt. Im Falle einer solchen unbeabsichtigten Copyrightverletzung werden wir das entsprechende Element (nach vorheriger Benachrichtigung) von seiner Website entfernen oder mit dem entsprechenden Copyright kenntlich machen. Die auf unserer Website veröffentlichten Inhalte sind mit größter Sorgfalt recherchiert. Dennoch übernehmen wir keinerlei Gewähr für die Aktualität, Korrektheit, Vollständigkeit und Qualität der bereitgestellten Informationen.  
 Sollte unsere Website mittels Hyperlink auf Internetseiten Dritter verweisen, so ist der Emittent für die dort veröffentlichten Inhalte selbst verantwortlich.  
 Auf unsere Website darf mittels Hyperlink verwiesen werden. Wir übernehmen keine Verantwortung für unsere Darstellung auf den Websites Dritter. Immaterielle oder materielle Haftungsansprüche gegen uns, durch die Nutzung oder Nichtnutzung dargestellter Informationen, sind ausgeschlossen.
+
+</PageShell>

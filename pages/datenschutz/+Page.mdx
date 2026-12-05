@@ -1,20 +1,9 @@
-import { Prose } from '@/components/ui/Prose'
-import { Heading } from '@/components/ui/Heading'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Datenschutzerklärung"
+description: "Datenschutzerklärung des Vereins Botanische Kunst Deutschland e.V. gemäß DS-GVO."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Prose className="max-w-3xl mx-auto">{children}</Prose>
-      </Col>
-    </Grid>
-  )
-}
-
-<Heading as="h1" className="text-center mb-8">
-  Datenschutzerklärung
-</Heading>
+<PageShell title={frontmatter.title} prose proseClassName="max-w-3xl mx-auto">
 
 ## Datenschutzerklärung
 
@@ -196,3 +185,5 @@ Wir klären Sie darüber auf, dass die Bereitstellung personenbezogener Daten zu
 Als verantwortungsbewusstes Unternehmen verzichten wir auf eine automatische Entscheidungsfindung oder ein Profiling.
 
 Entwickelt von den [Legal Tech](https://willing-able.com/) Spezialisten von Willing & Able, die auch das System für die [online Vertragsunterzeichnung](https://abletocontract.com/) entwickelt haben. Die Texte des Datenschutzerklärungs-Generators wurden von [Prof. Dr. h.c. Heiko Jonny Maniero](https://dg-datenschutz.de/) und Rechtsanwalt [Christian Solmecke](https://www.wbs.legal/) erstellt und publiziert.
+
+</PageShell>

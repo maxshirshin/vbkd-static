@@ -39,6 +39,7 @@ function serveLocalImages(): Plugin {
 export default defineConfig({
   plugins: [
     mdx({
+      providerImportSource: '@mdx-js/react',
       remarkPlugins: [remarkFrontmatter, [remarkMdxFrontmatter, { name: 'frontmatter' }]],
     }),
     react(),

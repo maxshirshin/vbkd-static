@@ -1,19 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Workshops in Niedersachsen"
+description: "Workshops und Kurse in botanischer Kunst mit Aquarell und Graphit von Audrey Reilly in der Region Hannover, Niedersachsen."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-4">
-          Workshops in Niedersachsen
-        </Heading>
-        <Prose>{children}</Prose>
-      </Col>
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title} prose headingClassName="text-center mb-4">
 
 ### Workshops von Audrey Reilly
 
@@ -24,3 +14,5 @@ Mehr über Audrey und ihre Workshops finden Sie hier:
 [www.audreyreillyart.com/workshops](https://www.audreyreillyart.com/workshops)
 
 E-Mail: [audrey.reilly@gmx.de](mailto:audrey.reilly@gmx.de)
+
+</PageShell>

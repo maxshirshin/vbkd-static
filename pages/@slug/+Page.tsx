@@ -1,9 +1,10 @@
 export default Page
 
 import { usePageContext } from 'vike-react/usePageContext'
+import { MemberGallery } from '@/components/gallery/MemberGallery'
 import { galleries } from '@/data/galleries'
 import { Heading } from '@/components/ui/Heading'
-import { Grid, Col } from '@/components/ui/Layout'
+import { Col, Grid } from '@/components/ui/Layout'
 
 function Page() {
   const { routeParams } = usePageContext()
@@ -26,12 +27,10 @@ function Page() {
     )
   }
 
-  const GalleryContent = gallery.Component
-
   return (
     <Grid>
       <Col lg={12} md={12} sm={12}>
-        <nav className="mb-8 text-sm text-text-muted">
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-text-muted">
           <a href="/mitglieder" className="hover:text-primary">
             Galerie
           </a>
@@ -42,7 +41,7 @@ function Page() {
         <Heading as="h1">{gallery.title}</Heading>
         <p className="mb-12 max-w-2xl text-text-muted">{gallery.description}</p>
 
-        <GalleryContent />
+        <MemberGallery member={gallery} />
       </Col>
     </Grid>
   )

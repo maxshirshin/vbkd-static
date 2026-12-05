@@ -6,11 +6,12 @@
 > Quick wins (removing dead UI components/assets, pruning unused npm
 > dependencies, fixing `rel="noopener noreferrer"` on external links,
 > forwarding `width`/`height` in `GalleryLightboxItem`, eager-loading the header
-> logo, and syncing `AGENTS.md`) have already been completed.
+> logo, and syncing `AGENTS.md`) and all **Section 1 Structural Refactors**
+> (1.1–1.4) have already been completed.
 
 ---
 
-## 1. Structural Refactors
+## 1. Structural Refactors (Completed)
 
 ### 1.1 Decompose `src/components/HomePage.tsx` & Separate Data from Presentation
 

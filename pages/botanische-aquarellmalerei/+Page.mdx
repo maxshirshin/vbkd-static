@@ -1,19 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "Online-Workshops"
+description: "Online-Kurse und Workshops in botanischer Aquarellmalerei mit VBKD-Mitglied Sophie Crossart live über Zoom."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-4">
-          Online-Workshops
-        </Heading>
-        <Prose>{children}</Prose>
-      </Col>
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title} prose headingClassName="text-center mb-4">
 
 ## Botanische Aquarellmalerei: realistisches Malen nach der Natur mit Sophie Crossart
 
@@ -48,3 +38,5 @@ Besuchen Sie ihre Homepage für mehr Infos zu anstehenden Kursen & Workshops, un
 [contact@sophiecrossart.com](mailto:contact@sophiecrossart.com)
 
 [instagram.com/sophiecrossart](https://instagram.com/sophiecrossart)
+
+</PageShell>

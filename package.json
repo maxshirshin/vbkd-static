@@ -9,11 +9,13 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx,css,json,md,mdx}\"",
     "preview": "vite preview",
-    "deploy": "node scripts/deploy-gcore.mjs"
+    "deploy": "node scripts/deploy-gcore.mjs",
+    "generate:snapshots": "node scripts/generate-embed-snapshots.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
+    "@mdx-js/react": "^3.1.1",
     "@mdx-js/rollup": "^3.1.1",
     "photoswipe": "^5.4.4",
     "react": "^19.2.4",
@@ -27,6 +29,7 @@
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1101.0",
     "@eslint/js": "^9.39.1",
+    "@tailwindcss/node": "^4.3.5",
     "@tailwindcss/vite": "^4.2.1",
     "@types/mime-types": "^3.0.1",
     "@types/node": "^24.10.1",
@@ -41,6 +44,7 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "mime-types": "^3.0.2",
+    "postcss": "^8.5.34",
     "prettier": "^3.9.6",
     "tailwindcss": "^4.2.1",
     "typescript": "~5.9.3",

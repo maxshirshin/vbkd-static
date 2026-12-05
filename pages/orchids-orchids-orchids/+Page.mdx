@@ -1,20 +1,9 @@
-import { Heading } from '@/components/ui/Heading'
-import { Prose } from '@/components/ui/Prose'
-import { CDNImage } from '@/components/ui/CDNImage'
-import { Grid, Col } from '@/components/ui/Layout'
+---
+title: "WOC 2026 Dresden ― Orchids, Orchids, Orchids..."
+description: "Ausstellung „Orchideen, Orchideen, Orchideen…“ des VBKD bei der WOC 2026 in der Messe Dresden mit Veranstaltungskalender und Geländeplan."
+---
 
-export default function Page({ children }) {
-  return (
-    <Grid>
-      <Col lg={12} md={12} sm={12}>
-        <Heading as="h1" className="text-center mb-8">
-          WOC 2026 Dresden ― Orchids, Orchids, Orchids...
-        </Heading>
-      </Col>
-      {children}
-    </Grid>
-  )
-}
+<PageShell title={frontmatter.title}>
 
 <Col lg={12} md={12} sm={12}>
 
@@ -133,3 +122,5 @@ Hinweis: Alle Veranstaltungen finden im Erlweinsaal statt, sofern nicht anders a
   </Col>
 </Grid>
 </Col>
+
+</PageShell>
