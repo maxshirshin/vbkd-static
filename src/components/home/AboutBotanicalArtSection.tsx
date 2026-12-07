@@ -29,16 +29,21 @@ export function AboutBotanicalArtSection() {
         <figure className="border border-accent/30 bg-surface-muted p-4 sm:p-5">
           <div className="overflow-hidden bg-surface">
             <CDNImage
-              srcPath="ausstellung-marz-2023/banner.jpg"
-              alt="Gründungs-Ausstellung des VBKD in Rudolstadt neben historischen botanischen Illustrationen"
-              width={960}
-              height={476}
+              srcPath="gallery/audrey-reilly/image-1.jpg"
+              alt="Asiatische Apfelbirne (Pyrus pyrifolia) von Audrey Reilly"
+              width={1414}
+              height={2000}
               className="h-auto max-h-[420px] w-full object-contain"
             />
           </div>
           <figcaption className="mt-3 text-sm text-text-muted">
-            Gründungs-Ausstellung des VBKD (2023) neben historischen Pflanzenporträts der
-            Historischen Bibliothek Rudolstadt.
+            Asiatische Apfelbirne (<span className="italic">Pyrus pyrifolia</span>) ·{' '}
+            <a
+              href="/audrey-reilly"
+              className="text-primary-dark underline decoration-accent/50 underline-offset-2 hover:opacity-80"
+            >
+              Audrey Reilly
+            </a>
           </figcaption>
         </figure>
       </div>

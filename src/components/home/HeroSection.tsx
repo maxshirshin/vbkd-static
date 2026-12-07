@@ -1,10 +1,54 @@
+import { useSyncExternalStore } from 'react'
 import { ArtworkCard } from '@/components/home/ArtworkCard'
 import { ButtonLink } from '@/components/ui/ButtonLink'
-import { getFeaturedArtworks } from '@/data/galleries'
+import { getFeaturedArtworks, type FeaturedArtwork } from '@/data/galleries'
 
 const heroArtworks = getFeaturedArtworks('hero')
+const HERO_DISPLAY_COUNT = 3
+const initialHeroArtworks = heroArtworks.slice(0, HERO_DISPLAY_COUNT)
+
+function pickRandomHeroArtworks(pool: FeaturedArtwork[], count: number): FeaturedArtwork[] {
+  const shuffled = [...pool]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+
+  const picked: FeaturedArtwork[] = []
+  const seenArtists = new Set<string>()
+
+  for (const item of shuffled) {
+    if (picked.length >= count) break
+    if (!seenArtists.has(item.artist)) {
+      seenArtists.add(item.artist)
+      picked.push(item)
+    }
+  }
+
+  for (const item of shuffled) {
+    if (picked.length >= count) break
+    if (!picked.includes(item)) {
+      picked.push(item)
+    }
+  }
+
+  return picked
+}
+
+const clientHeroArtworks =
+  typeof window !== 'undefined'
+    ? pickRandomHeroArtworks(heroArtworks, HERO_DISPLAY_COUNT)
+    : initialHeroArtworks
+
+const noopSubscribe = () => () => {}
 
 export function HeroSection() {
+  const displayedArtworks = useSyncExternalStore(
+    noopSubscribe,
+    () => clientHeroArtworks,
+    () => initialHeroArtworks,
+  )
+
   return (
     <section className="border-b border-accent/30 bg-background">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
@@ -23,7 +67,7 @@ export function HeroSection() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <ButtonLink href="/mitglieder" variant="primary">
-              Zur Mitglieder-Galerie
+              Zur Galerie
             </ButtonLink>
             <ButtonLink href="/uber-uns" variant="outline">
               Über den Verein
@@ -32,7 +76,7 @@ export function HeroSection() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
-          {heroArtworks.map((item) => (
+          {displayedArtworks.map((item) => (
             <ArtworkCard key={item.srcPath} item={item} variant="hero" loading="eager" />
           ))}
         </div>

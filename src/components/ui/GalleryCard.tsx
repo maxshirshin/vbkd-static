@@ -3,11 +3,10 @@ import { CDNImage } from '@/components/ui/CDNImage'
 interface GalleryCardProps {
   slug: string
   title: string
-  description: string
   coverImage?: string
 }
 
-export function GalleryCard({ slug, title, description, coverImage }: GalleryCardProps) {
+export function GalleryCard({ slug, title, coverImage }: GalleryCardProps) {
   return (
     <a
       href={`/${slug}`}
@@ -28,7 +27,6 @@ export function GalleryCard({ slug, title, description, coverImage }: GalleryCar
       )}
       <div className="mt-4 border-t border-accent/25 pt-3">
         <h2 className="font-heading text-2xl font-medium text-primary-dark">{title}</h2>
-        <p className="mt-1 text-sm text-text-muted">{description}</p>
       </div>
     </a>
   )

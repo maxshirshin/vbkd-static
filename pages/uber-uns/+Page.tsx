@@ -1,5 +1,6 @@
 export default Page
 
+import { CDNImage } from '@/components/ui/CDNImage'
 import { Heading } from '@/components/ui/Heading'
 import { Prose } from '@/components/ui/Prose'
 import { Grid, Col } from '@/components/ui/Layout'
@@ -28,7 +29,34 @@ function Page() {
             ihre Kunstwerke einem breiten Publikum zu präsentieren. Weiterhin wollen wir die
             Techniken und Fähigkeiten unserer Mitglieder durch Workshops und Austausch verbessern.
           </p>
+          <p className="mt-8">
+            <strong>Die Künstler, die an der Gründung des Vereins beteiligt waren:</strong>
+            <br />
+            <a href="/audrey-reilly">Audrey Reilly</a>, <a href="/dr-sabine-loos">Dr Sabine Loos</a>
+            , <a href="/sue-henon">Sue Hénon</a>, <a href="/maxim-shirshin">Maxim Shirshin</a>,{' '}
+            <a href="/sophie-crossart">Sophie Crossart</a>, <a href="/ines-kamper">Ines Kamper</a>,
+            Daniel Rupić
+          </p>
         </Prose>
+
+        <figure className="mx-auto mt-10 max-w-3xl border border-accent/30 bg-surface p-4 sm:p-5">
+          <a href="/ausstellung-marz-2023" className="block overflow-hidden bg-surface-muted">
+            <CDNImage
+              srcPath="ausstellung-marz-2023/banner.jpg"
+              alt="Ausstellungsplakat Plantae Selectae – gestern und heute (Gründungs-Ausstellung 2023)"
+              width={960}
+              height={476}
+              className="h-auto w-full object-contain"
+            />
+          </a>
+          <figcaption className="mt-3 text-sm text-text-muted">
+            Plakat zur Gründungs-Ausstellung des VBKD „Plantae Selectae – gestern und heute“ (2023)
+            in Rudolstadt.{' '}
+            <a href="/ausstellung-marz-2023" className="text-accent hover:text-accent-dark">
+              Mehr zur Ausstellung →
+            </a>
+          </figcaption>
+        </figure>
       </Col>
     </Grid>
   )

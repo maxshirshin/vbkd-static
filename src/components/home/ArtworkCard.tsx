@@ -27,7 +27,12 @@ export function ArtworkCard({ item, variant, loading }: ArtworkCardProps) {
         <figcaption className="mt-4 border-t border-accent/25 pt-3">
           <p className="font-heading text-2xl font-medium text-primary-dark">{item.title}</p>
           <p className="mt-1 text-sm text-text-muted">
-            <span className="italic">{item.scientific}</span> · {item.artist}
+            {item.scientific ? (
+              <>
+                <span className="italic">{item.scientific}</span> ·{' '}
+              </>
+            ) : null}
+            {item.artist}
           </p>
         </figcaption>
       </figure>
@@ -61,7 +66,7 @@ export function ArtworkCard({ item, variant, loading }: ArtworkCardProps) {
           href={item.href}
           className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary-dark no-underline hover:opacity-80"
         >
-          Zur Künstler-Galerie →
+          Zur Galerie →
         </a>
       </div>
     </article>

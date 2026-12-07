@@ -22,7 +22,6 @@ function Page() {
               <GalleryCard
                 slug={gallery.slug}
                 title={gallery.title}
-                description={gallery.description}
                 coverImage={gallery.coverImage}
               />
             </Col>
