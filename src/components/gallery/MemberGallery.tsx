@@ -25,12 +25,14 @@ interface MemberGalleryProps {
 }
 
 export function MemberGallery({ member }: MemberGalleryProps) {
+  const artworkLgSpan = member.artworks.length === 4 ? 3 : 4
+
   return (
     <>
       <GalleryLightboxWrapper>
         <Grid contained={false}>
           {member.artworks.map((artwork) => (
-            <Col key={artwork.preview}>
+            <Col key={artwork.preview} lg={artworkLgSpan}>
               <GalleryLightboxItem
                 localPreview={artwork.preview}
                 localFull={artwork.full}
